@@ -10,6 +10,7 @@ import {
   FounderNoteMail,
   GUIDE_APPLICATION_IDENTITY_INTENT_STORAGE_KEY,
   GuideForm,
+  loadAnonymousDraft,
   type GuideFormConfig,
   type GuideFormDestination,
   type UIComponents,
@@ -56,10 +57,14 @@ import { apiRequest } from "@/lib/queryClient";
 import { API_BASE, resolveApiUrl } from "@/lib/apiClient";
 import { CANONICAL_PRODUCTION_WEB_ORIGIN } from "@/lib/publicOrigins";
 import { resolveApplicantContinuation } from "@/lib/applicantContinuation";
-import { getCanonicalVerifyEmailPath } from "@/lib/yaotuAuthRuntime";
+import { getCanonicalVerifyEmailPath, getMarketplaceUrl } from "@/lib/yaotuAuthRuntime";
 import { useWarmApi } from "@/lib/warmApi";
 import { getAuthToken, getStoredUserId } from "@/lib/auth";
-import { shouldHoldGuideForm } from "@/lib/becomeGuideGate";
+import {
+  mainSiteApplicationPath,
+  shouldHoldGuideForm,
+  shouldKeepLandingGuideForm,
+} from "@/lib/becomeGuideGate";
 
 const RESUME_PATH = DEFAULT_RESUME_PATH;
 const DESTINATIONS_QUERY_KEY = ["/api/v2/destinations", "JP"] as const;
@@ -189,6 +194,31 @@ const BecomeGuidePage = () => {
     setLocation,
     user,
   ]);
+
+  // The application now lives on the main site. This form stays only for an
+  // applicant whose unsent browser draft (readable on this site alone) still
+  // needs its handoff; everyone else is sent to the main site.
+  const hasServerApplication = applicationStateQuery.data?.hasApplication ?? false;
+  const isApplicationStateKnown =
+    !loading && (!user || applicationStateQuery.isSuccess || applicationStateQuery.isError);
+  const keepLandingForm = useMemo(
+    () =>
+      shouldKeepLandingGuideForm({
+        hasUser: Boolean(user),
+        hasServerApplication,
+        localDraft: loadAnonymousDraft(),
+      }),
+    [hasServerApplication, user]
+  );
+  const isMovingToMainSite =
+    isApplicationStateKnown && !keepLandingForm && continuationIntent !== "view_status";
+
+  useEffect(() => {
+    if (!isMovingToMainSite) return;
+    window.location.replace(
+      getMarketplaceUrl(mainSiteApplicationPath(window.location.search, intl.locale))
+    );
+  }, [intl.locale, isMovingToMainSite]);
   const destinationsQuery = useQuery<GuideFormDestination[]>({
     queryKey: DESTINATIONS_QUERY_KEY,
     queryFn: async () => {
@@ -472,6 +502,10 @@ const BecomeGuidePage = () => {
     Boolean(user) &&
     applicationStateQuery.isSuccess &&
     continuationIntent === "view_status";
+
+  if (isMovingToMainSite) {
+    return null;
+  }
 
   if (
     shouldHoldGuideForm({
