@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { useEffect, useState } from "react";
 import { useIntl } from 'react-intl';
 import { useLanguage } from '@/i18n/LanguageProvider';
-import { authApi } from '@/lib/apiClient';
+import { uploadWithProgress } from '@/lib/uploadWithProgress';
 import { getMarketplaceUrl } from '@/lib/yaotuAuthRuntime';
 import { 
   ApplicationStatus,
@@ -75,7 +75,7 @@ export default function ViewApplicationStatusPage() {
 
   // 如果用户未认证，显示加载状态
   // Fetch application details
-  const { data: application, isLoading, error } = useQuery<ApplicationDetails>({
+  const { data: application, isLoading, error, refetch: refetchApplication } = useQuery<ApplicationDetails>({
     queryKey: ['/api/v2/guide-applications/my-application', user?.id],
     queryFn: () => apiRequest("GET", "/api/v2/guide-applications/my-application"),
     enabled: !authLoading && isUserAuthenticated,
@@ -154,13 +154,11 @@ export default function ViewApplicationStatusPage() {
   }, [application, intl, lazyEvaluationTriggered, toast, user]);
 
   // 文件上传处理
-  const handleFileUpload = async (file: File) => {
-    const formData = new FormData();
-    formData.append('file', file);
-
+  const handleFileUpload = async (file: File, onProgress?: (percent: number) => void) => {
     try {
-      return await authApi.upload('/api/v2/guide-applications/supplemental-material-upload', formData);
-    } catch (error) {
+      return await uploadWithProgress('/api/v2/guide-applications/supplemental-material-upload', file, onProgress);
+    } catch {
+      // Shown beside the file, which keeps Retry and Remove.
       throw new Error(intl.formatMessage({ id: 'viewApplicationStatus.fileUploadFailed' }));
     }
   };
@@ -258,6 +256,8 @@ export default function ViewApplicationStatusPage() {
         timelineLoading={timelineLoading}
         isJustSubmitted={isJustSubmitted}
         onRefetchTimeline={refetchTimeline}
+        onRefetchApplication={() => void refetchApplication()}
+        rebuildPdfHref={application ? getMarketplaceUrl(`/pdf-preview/${application.id}?archive=1`) : undefined}
         onDownloadPDF={handleDownloadPDF}
         onNavigateToBecomeGuide={handleNavigateToBecomeGuide}
         onFileUpload={handleFileUpload}

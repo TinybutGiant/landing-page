@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useIntl } from "react-intl";
 import { useLocation } from "wouter";
 import {
+  archiveApplicationPdf,
   DEFAULT_RESUME_PATH,
   FounderNoteMail,
   GUIDE_APPLICATION_IDENTITY_INTENT_STORAGE_KEY,
@@ -227,49 +228,38 @@ const BecomeGuidePage = () => {
     });
   }, [destinationsQuery.error, destinationsQuery.isError, intl, toast]);
 
-  const archiveApplicationPdf = useCallback(async (applicationId: string | number) => {
+  // Built from the review page at submit and uploaded with bounded retries (guide-form); a PDF
+  // that still fails stays in this tab for the status page to upload again.
+  const archiveSubmittedApplicationPdf = useCallback((applicationId: string | number) => {
     const printRoot = document.getElementById("print-root");
-    const token = getAuthToken();
-    if (!printRoot || !token) return;
-
-    const pdfWorker = html2pdf()
-      .set({
-        margin: [12, 12, 12, 12],
-        filename: `guide-application-${applicationId}.pdf`,
-        image: { type: "jpeg", quality: 0.98 },
-        html2canvas: {
-          scale: 2,
-          useCORS: true,
-          allowTaint: true,
-          backgroundColor: "#ffffff",
-        },
-        jsPDF: {
-          unit: "mm",
-          format: "a4",
-          orientation: "portrait",
-        },
-      })
-      .from(printRoot);
-
-    const pdfBlob = await pdfWorker.outputPdf("blob");
-    if (!pdfBlob.size || pdfBlob.size > 10 * 1024 * 1024) return;
-
-    const pdfArrayBuffer = await pdfBlob.arrayBuffer();
-    const response = await fetch(
-      resolveApiUrl(`/api/v2/guide-applications/${applicationId}/archive-pdf`),
+    if (!printRoot || !getAuthToken()) return;
+    void archiveApplicationPdf(
+      applicationId,
+      () =>
+        html2pdf()
+          .set({
+            margin: [12, 12, 12, 12],
+            filename: `guide-application-${applicationId}.pdf`,
+            image: { type: "jpeg", quality: 0.98 },
+            html2canvas: {
+              scale: 2,
+              useCORS: true,
+              allowTaint: true,
+              backgroundColor: "#ffffff",
+            },
+            jsPDF: {
+              unit: "mm",
+              format: "a4",
+              orientation: "portrait",
+            },
+          })
+          .from(printRoot)
+          .outputPdf("blob"),
       {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/pdf",
-        },
-        body: pdfArrayBuffer,
+        url: resolveApiUrl(`/api/v2/guide-applications/${applicationId}/archive-pdf`),
+        getToken: getAuthToken,
       }
     );
-
-    if (!response.ok) {
-      console.error("Guide application PDF archive failed", await response.text());
-    }
   }, []);
 
   const config = useMemo<GuideFormConfig>(
@@ -384,7 +374,7 @@ const BecomeGuidePage = () => {
             variant: "success",
           });
           if (applicationId) {
-            void archiveApplicationPdf(applicationId);
+            archiveSubmittedApplicationPdf(applicationId);
           }
           setTimeout(() => setLocation("/view-application-status?submitted=true"), 1200);
         },
@@ -398,7 +388,7 @@ const BecomeGuidePage = () => {
     }),
     [
       applicationSource,
-      archiveApplicationPdf,
+      archiveSubmittedApplicationPdf,
       continuationIntent,
       intl,
       loading,

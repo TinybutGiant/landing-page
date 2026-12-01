@@ -450,7 +450,10 @@
       "noMatchingServiceAreas": "No matching destination found.",
       "addCustomServiceArea": "Add location",
       "residenceZipcodeHelper": "Enter a 7-digit Japanese postal code. You can type 1234567 or 123-4567.",
-      "residenceZipcodeError": "Please enter a 7-digit Japanese postal code."
+      "residenceZipcodeError": "Please enter a 7-digit Japanese postal code.",
+      "languagesSelectHint": "Select all that apply",
+      "residenceSection": "Residence & status",
+      "residenceZipcodePlaceholderShort": "123-4567"
     },
     "step2": {
       "title": "Self-Assessment",
@@ -653,7 +656,13 @@
         "requiredInformation": "Required information"
       },
       "privacyNotice": "How we handle your application:",
-      "privacyPolicyLink": "Privacy Policy"
+      "privacyPolicyLink": "Privacy Policy",
+      "gender": "Gender",
+      "guideExperience": "Guide Experience Duration",
+      "guideSessions": "Guide Sessions",
+      "languages": "Language Skills",
+      "residenceZipcode": "Zip code",
+      "serviceItems": "Services Provided"
     },
     "applicationStateUnavailableTitle": "Application status is temporarily unavailable",
     "applicationStateUnavailableDesc": "We could not safely determine whether this application is editable. Try again or view your application status.",
@@ -666,6 +675,20 @@
       "draftConflictDesc": "Continue the saved application on your account. Your browser draft was kept locally.",
       "genericErrorTitle": "Something went wrong",
       "genericErrorDesc": "Please try again. Your draft is preserved."
+    },
+    "checkpoint": {
+      "restoringDraft": "Restoring your saved application draft..."
+    },
+    "conflict": {
+      "continueSaved": "Continue existing saved application",
+      "guideProfileDescription": "This account already has a Guide profile. Open your Guide home to continue.",
+      "guideProfileTitle": "Guide profile already available",
+      "openGuideHome": "Open Guide home",
+      "savedDescription": "We found an existing saved application for this account. To avoid overwriting server data, the existing saved application remains authoritative. Your local draft is preserved in this browser until you decide what to do.",
+      "savedTitle": "Saved application found",
+      "submittedDescription": "This application is already in review. View its current status instead of reopening it as a draft.",
+      "submittedTitle": "Application already submitted",
+      "viewStatus": "View application status"
     }
   },
   "guideForm": {
@@ -743,7 +766,14 @@
     "rejected": "Application Rejected",
     "rejectedDescription": "Sorry, your application was not approved.",
     "unknown": "Unknown Status",
-    "unknownDescription": "Application status is unknown."
+    "unknownDescription": "Application status is unknown.",
+    "pdfCard": {
+      "archiving": "Archiving your application PDF…",
+      "footnote": "Your application PDF is generated and archived automatically.",
+      "notArchived": "Your application PDF has not been archived yet. Your answers are saved, and our team can review them directly.",
+      "regenerate": "Rebuild the PDF",
+      "retryUpload": "Upload the PDF again"
+    }
   },
   "approvalTimeline": {
     "title": "Approval History",
@@ -774,13 +804,13 @@
     "supplementalFiles": "Supplemental Files",
     "uploading": "Uploading...",
     "clickToSelectFile": "Click to select file",
-    "supportedFormats": "Supports images, PDF, Word documents, max 10MB",
+    "supportedFormats": "PDF, JPG, PNG, or WebP files up to 10 MB.",
     "uploadedFiles": "Uploaded Files",
     "fileDescriptionPlaceholder": "File description (optional)",
     "submitting": "Submitting...",
     "submitSupplementalMaterials": "Submit Supplemental Materials",
     "unsupportedFileType": "Unsupported File Type",
-    "unsupportedFileTypeDescription": "Please upload images, PDF or Word documents",
+    "unsupportedFileTypeDescription": "Please upload a PDF or an image (JPG, PNG, WebP).",
     "fileTooLarge": "File Too Large",
     "fileTooLargeDescription": "File size cannot exceed 10MB",
     "uploadNotConfigured": "File upload feature not configured",
@@ -794,7 +824,20 @@
     "submitSuccess": "Submit Successful",
     "submitSuccessDescription": "Supplemental materials have been submitted, application status updated to pending review",
     "submitFailed": "Submit Failed",
-    "submitFailedDescription": "Failed to submit supplemental materials"
+    "submitFailedDescription": "Failed to submit supplemental materials",
+    "alreadySubmittedDescription": "These supplemental materials were already submitted. Showing the current status.",
+    "alreadySubmittedTitle": "Already submitted",
+    "removeFile": "Remove {fileName}",
+    "requestChangedDescription": "Our team sent a new request. Read it in the history above; your notes and files are kept, so you can adjust them and submit again.",
+    "requestChangedTitle": "The request was updated",
+    "resolveFailedUploads": "A file failed to upload. Retry it or remove it before submitting.",
+    "retryUpload": "Retry upload",
+    "selectedFiles": "Selected files",
+    "tooManyFilesDescription": "You can add up to {max} files.",
+    "tooManyFilesTitle": "Too many files",
+    "uploaded": "Uploaded",
+    "uploadingProgress": "Uploading... {progress}%",
+    "waitForUploads": "You can submit once every file has finished uploading."
   },
   "login": {
     "title": "Login",

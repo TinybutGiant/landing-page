@@ -450,7 +450,10 @@
       "noMatchingServiceAreas": "没有找到匹配的目的地。",
       "addCustomServiceArea": "添加地区",
       "residenceZipcodeHelper": "请输入 7 位日本邮编。可以输入 1234567 或 123-4567。",
-      "residenceZipcodeError": "请输入 7 位日本邮编。"
+      "residenceZipcodeError": "请输入 7 位日本邮编。",
+      "languagesSelectHint": "可多选",
+      "residenceSection": "居住与身份",
+      "residenceZipcodePlaceholderShort": "123-4567"
     },
     "step2": {
       "title": "自我认知评估",
@@ -653,7 +656,13 @@
         "requiredInformation": "必填信息"
       },
       "privacyNotice": "我们如何处理你的申请：",
-      "privacyPolicyLink": "隐私政策"
+      "privacyPolicyLink": "隐私政策",
+      "gender": "性别",
+      "guideExperience": "地陪时长",
+      "guideSessions": "地陪次数",
+      "languages": "语言能力",
+      "residenceZipcode": "邮政编码",
+      "serviceItems": "提供的服务项目"
     },
     "applicationStateUnavailableTitle": "暂时无法获取申请状态",
     "applicationStateUnavailableDesc": "我们暂时无法安全确认这份申请是否仍可编辑。请重试或查看申请状态。",
@@ -666,6 +675,20 @@
       "draftConflictDesc": "请继续账号中已保存的申请。浏览器草稿已保留在本地。",
       "genericErrorTitle": "出现问题",
       "genericErrorDesc": "请重试。你的草稿已保留。"
+    },
+    "checkpoint": {
+      "restoringDraft": "正在恢复你保存的申请草稿……"
+    },
+    "conflict": {
+      "continueSaved": "继续已保存的申请",
+      "guideProfileDescription": "这个账号已经有地陪资料，请到地陪主页继续。",
+      "guideProfileTitle": "这个账号已经有地陪资料",
+      "openGuideHome": "打开地陪主页",
+      "savedDescription": "这个账号已经有一份保存在服务器上的申请。为避免覆盖，以服务器上的申请为准。你在这个浏览器里的草稿会继续保留，直到你决定如何处理。",
+      "savedTitle": "找到已保存的申请",
+      "submittedDescription": "这份申请正在审核中。请查看当前状态，不要把它重新当作草稿打开。",
+      "submittedTitle": "申请已经提交",
+      "viewStatus": "查看申请状态"
     }
   },
   "guideForm": {
@@ -743,7 +766,14 @@
     "rejected": "申请未通过",
     "rejectedDescription": "很抱歉，您的申请未通过审核。",
     "unknown": "未知状态",
-    "unknownDescription": "申请状态未知。"
+    "unknownDescription": "申请状态未知。",
+    "pdfCard": {
+      "archiving": "正在归档申请 PDF……",
+      "footnote": "您的申请PDF已自动生成并归档",
+      "notArchived": "申请 PDF 还没有归档成功。您的申请内容已经保存，审核人员可以直接查看。",
+      "regenerate": "重新生成 PDF",
+      "retryUpload": "重新上传 PDF"
+    }
   },
   "approvalTimeline": {
     "title": "审批历史",
@@ -774,13 +804,13 @@
     "supplementalFiles": "补充文件",
     "uploading": "上传中...",
     "clickToSelectFile": "点击选择文件",
-    "supportedFormats": "支持图片、PDF、Word文档，最大10MB",
+    "supportedFormats": "支持 PDF、JPG、PNG、WebP，最大 10MB。",
     "uploadedFiles": "已上传文件",
     "fileDescriptionPlaceholder": "文件描述（可选）",
     "submitting": "提交中...",
     "submitSupplementalMaterials": "提交补充材料",
     "unsupportedFileType": "文件类型不支持",
-    "unsupportedFileTypeDescription": "请上传图片、PDF或Word文档",
+    "unsupportedFileTypeDescription": "请上传 PDF 或图片（JPG、PNG、WebP）。",
     "fileTooLarge": "文件过大",
     "fileTooLargeDescription": "文件大小不能超过10MB",
     "uploadNotConfigured": "文件上传功能未配置",
@@ -794,7 +824,20 @@
     "submitSuccess": "提交成功",
     "submitSuccessDescription": "补充材料已提交，申请状态已更新为待审核",
     "submitFailed": "提交失败",
-    "submitFailedDescription": "提交补充材料失败"
+    "submitFailedDescription": "提交补充材料失败",
+    "alreadySubmittedDescription": "这次补充材料已经提交过，下面显示的是当前状态。",
+    "alreadySubmittedTitle": "已经提交过",
+    "removeFile": "移除 {fileName}",
+    "requestChangedDescription": "审核人员发来了新的补充要求，请先在上方审批历史中查看。您填写的说明和上传的文件都已保留，可以调整后再次提交。",
+    "requestChangedTitle": "补充要求已更新",
+    "resolveFailedUploads": "有文件上传失败。请重新上传或移除后再提交。",
+    "retryUpload": "重新上传",
+    "selectedFiles": "已选择的文件",
+    "tooManyFilesDescription": "最多可以添加 {max} 个文件。",
+    "tooManyFilesTitle": "文件太多",
+    "uploaded": "已上传",
+    "uploadingProgress": "上传中……{progress}%",
+    "waitForUploads": "所有文件上传完成后才能提交。"
   },
   "login": {
     "title": "登录账号",

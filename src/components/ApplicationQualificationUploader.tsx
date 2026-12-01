@@ -268,7 +268,7 @@ export default function ApplicationQualificationUploader({
             ref={inputRef}
             id="qualification-file"
             type="file"
-            accept="image/*,.pdf"
+            accept="application/pdf,image/jpeg,image/png,image/webp"
             onChange={handleFileSelect}
             className="mt-2"
             disabled={isUploading || fileCount >= maxFiles}
