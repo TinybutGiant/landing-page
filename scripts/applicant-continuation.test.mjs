@@ -68,8 +68,5 @@ test('the applicant entry page has no main-site dashboard navigation producer', 
   assert.doesNotMatch(source, /guide_home/);
   assert.doesNotMatch(source, /guide-dashboard/);
   assert.doesNotMatch(source, /onNavigateToGuideHome/);
-  // The page's one main-site link is the application form itself (the application moved
-  // there); it must never be a dashboard or other main-site page.
-  const marketplaceLinks = source.match(/getMarketplaceUrl\(([^)]*)\)/g) ?? [];
-  assert.deepEqual(marketplaceLinks, ['getMarketplaceUrl(mainSiteApplicationPath(window.location.search, intl.locale)']);
+  assert.doesNotMatch(source, /getMarketplaceUrl/);
 });
