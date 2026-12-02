@@ -878,9 +878,7 @@
     "supplementalMaterialsUploaded": "补充材料已上传",
     "supplementalMaterialsUploadedDescription": "您已提交补充材料，等待重新审核",
     "unknownStatus": "未知状态",
-    "reviewer": "审核人员",
-    "supplementalMaterialsNotUploaded": "补充材料尚未上传",
-    "supplementalMaterialsNotUploadedDescription": "请根据管理员要求上传补充材料以继续审核流程"
+    "reviewer": "审核人员"
   },
   "supplementalMaterials": {
     "title": "补充材料尚未上传",

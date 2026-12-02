@@ -878,9 +878,7 @@
     "supplementalMaterialsUploaded": "Supplemental Materials Uploaded",
     "supplementalMaterialsUploadedDescription": "You have submitted supplemental materials, awaiting re-review",
     "unknownStatus": "Unknown Status",
-    "reviewer": "Reviewer",
-    "supplementalMaterialsNotUploaded": "Supplemental Materials Not Uploaded",
-    "supplementalMaterialsNotUploadedDescription": "Please upload supplemental materials as requested by the administrator to continue the review process"
+    "reviewer": "Reviewer"
   },
   "supplementalMaterials": {
     "title": "Supplemental materials needed",
