@@ -34,7 +34,7 @@
     "confirmPassword": "Confirm Password",
     "fullName": "Full Name",
     "forgotPassword": "Forgot Password?",
-    "dontHaveAccount": "New to Yaotu?",
+    "dontHaveAccount": "New to YaoTu?",
     "alreadyHaveAccount": "Already have an account?",
     "loginButton": "Sign in",
     "signupButton": "Explore pre-launch access",
@@ -58,7 +58,25 @@
     },
     "toast": {
       "signupSuccessTitle": "Request received",
-      "signupVerificationRequiredDescription": "If this email can be used to create an account, we'll send you a verification link."
+      "signupVerificationRequiredDescription": "If this email can be used to create an account, we'll send you a verification link.",
+      "loginFailedTitle": "Login failed",
+      "loginFailedDescription": "Please check your credentials and try again.",
+      "loginSuccessTitle": "Logged in successfully",
+      "loginSuccessDescription": "Welcome back!"
+    },
+    "username": "Username",
+    "usernamePlaceholder": "Enter your username",
+    "passwordPlaceholder": "Enter your password",
+    "signingIn": "Signing in...",
+    "error": {
+      "fillAllFields": "Please fill in all fields",
+      "title": "Error"
+    },
+    "surfStageLabel": "Destination card river",
+    "loginPrompt": {
+      "newToYaoTu": "New to YaoTu?",
+      "joinTravelerWaitlist": "Join Traveler Waitlist",
+      "becomeGuide": "Become a Guide"
     }
   },
   "landing": {
@@ -930,7 +948,7 @@
     "forgotPassword": "Forgot Password?",
     "loginButton": "Login",
     "loggingIn": "Logging in...",
-    "noAccount": "New to Yaotu?",
+    "noAccount": "New to YaoTu?",
     "signupNow": "Explore pre-launch access",
     "success": {
       "title": "Login Successful",

@@ -34,7 +34,7 @@
     "confirmPassword": "确认密码",
     "fullName": "姓名",
     "forgotPassword": "忘记密码？",
-    "dontHaveAccount": "第一次使用 Yaotu？",
+    "dontHaveAccount": "第一次使用 YaoTu？",
     "alreadyHaveAccount": "已有账户？",
     "loginButton": "登录",
     "signupButton": "查看预发布访问",
@@ -58,7 +58,25 @@
     },
     "toast": {
       "signupSuccessTitle": "请求已收到",
-      "signupVerificationRequiredDescription": "如果此邮箱可用于创建账户，我们会发送验证链接。"
+      "signupVerificationRequiredDescription": "如果此邮箱可用于创建账户，我们会发送验证链接。",
+      "loginFailedTitle": "登录失败",
+      "loginFailedDescription": "请检查您的凭据后重试。",
+      "loginSuccessTitle": "登录成功",
+      "loginSuccessDescription": "欢迎回来！"
+    },
+    "username": "用户名",
+    "usernamePlaceholder": "请输入用户名",
+    "passwordPlaceholder": "请输入密码",
+    "signingIn": "登录中...",
+    "error": {
+      "fillAllFields": "请填写所有字段",
+      "title": "错误"
+    },
+    "surfStageLabel": "目的地卡片流",
+    "loginPrompt": {
+      "newToYaoTu": "第一次使用 YaoTu？",
+      "joinTravelerWaitlist": "加入游客等候名单",
+      "becomeGuide": "申请成为地陪"
     }
   },
   "landing": {
@@ -930,7 +948,7 @@
     "forgotPassword": "忘记密码？",
     "loginButton": "登录账号",
     "loggingIn": "登录中...",
-    "noAccount": "第一次使用 Yaotu？",
+    "noAccount": "第一次使用 YaoTu？",
     "signupNow": "查看预发布访问",
     "success": {
       "title": "登录成功",
