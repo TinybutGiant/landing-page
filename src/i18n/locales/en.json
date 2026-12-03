@@ -402,8 +402,7 @@
       "gender": "Gender",
       "genderPlaceholder": "Please select gender",
       "mbti": "MBTI Personality Type",
-      "mbtiDescription": "Help us better understand your personality traits",
-      "mbtiPlaceholder": "Please select your MBTI type",
+      "mbtiDescription": "MBTI helps us match you with travelers; it never decides your application. Choose one way to answer.",
       "socialProfile": "Xiaohongshu / Instagram Profile Link",
       "socialProfilePlaceholder": "Please enter your social media profile link",
       "serviceInfo": "Service Information",
@@ -475,7 +474,24 @@
       "pendingAdd": "Ready to add",
       "uploadZoneHint": "Upload a file",
       "uploadConstraints": "Tour guide or language certificates. PDF, JPG, PNG, or WEBP. 10 MB each.",
-      "chooseFiles": "Choose Files"
+      "chooseFiles": "Choose Files",
+      "mbtiMode": {
+        "known": "I know my MBTI type",
+        "self_test_later": "I haven't taken a test; I'll take one and add my type later",
+        "platform_assessment": "I haven't taken a test and would rather not; I'd like the platform's internal assessment to suggest my personality tendency"
+      },
+      "mbtiModeNote": {
+        "self_test_later": "After you submit, you can add your type on the application status page. Your application is reviewed as usual in the meantime.",
+        "platform_assessment": "Our staff will suggest a preliminary personality tendency from your application answers (including the two Cognitive Patterns and the service-style questions). It is not a formal or validated MBTI test result, and you decide whether to use it. Your application is reviewed as usual."
+      },
+      "mbtiChoice": {
+        "first": "First choice: the type that fits you best (required)",
+        "second": "Second choice: the next best fit (optional)",
+        "third": "Third choice: another type that may fit (optional)"
+      },
+      "mbtiChoicePlaceholder": "Choose a type",
+      "mbtiChoiceNone": "None",
+      "mbtiChoiceNote": "The order is your own sense of fit, not a measured result."
     },
     "step2": {
       "title": "Self-Assessment",
@@ -584,7 +600,20 @@
       "q9Question": "Q7. Why do you want to become a YaoTu Guide, and what do you hope to gain from guiding?",
       "q9Placeholder": "Share your thoughts…",
       "q9HelperText": "There’s no right answer. We’d simply like to understand your motivation and what you hope to get from guiding.",
-      "pageTitle": "Cognitive & Guiding Profile"
+      "pageTitle": "Cognitive & Guiding Profile",
+      "cognitivePatternsDescription": "Help us understand your natural thinking patterns. There are no right or wrong answers.",
+      "cp001Options": {
+        "A": "Continue exploring other possible arrangements for the activity.",
+        "B": "Continue refining the plan I've already found.",
+        "C": "I could do either, without a clear preference."
+      },
+      "cp001Question": "When a guest suggests an unplanned activity that you also find interesting, and you've already found a reasonable initial plan for that activity that meets their needs, what would you usually do next, assuming time and circumstances allow?",
+      "cp002Options": {
+        "A": "The two activities may mean different things to me, so I'd consider what each means to me individually.",
+        "B": "I'd use a common set of criteria — objective factors such as price, efficiency, and convenience — to compare the two activities side by side.",
+        "C": "I could approach it either way, without a clear preference."
+      },
+      "cp002Question": "When traveling somewhere, you have an activity you've been especially looking forward to. You then discover another equally appealing activity, but you can only choose one. How would you usually think about the choice?"
     },
     "step4": {
       "step4PageTitle": "Service Types & Preferences",
@@ -686,7 +715,9 @@
         "step3Q8Score": "Page 3 Q6 score",
         "step3Q8Example": "Page 3 Q6 example",
         "step3Q9Description": "Page 3 Q7 motivation",
-        "requiredInformation": "Required information"
+        "requiredInformation": "Required information",
+        "step3Cp001Answer": "Page 3 Cognitive Patterns question 1",
+        "step3Cp002Answer": "Page 3 Cognitive Patterns question 2"
       },
       "privacyNotice": "How we handle your application:",
       "privacyPolicyLink": "Privacy Policy",
@@ -724,7 +755,8 @@
       "strengths": "Strengths",
       "motivation": "Motivation",
       "accountRequiredTitle": "Account verification required before submission",
-      "accountRequiredDescription": "After you continue, you will create or sign in to an account and verify your email so you can return to this application later. Keep this browser open; your draft is saved locally and will resume after verification."
+      "accountRequiredDescription": "After you continue, you will create or sign in to an account and verify your email so you can return to this application later. Keep this browser open; your draft is saved locally and will resume after verification.",
+      "cognitivePatterns": "Cognitive Patterns"
     },
     "applicationStateUnavailableTitle": "Application status is temporarily unavailable",
     "applicationStateUnavailableDesc": "We could not safely determine whether this application is editable. Try again or view your application status.",
@@ -775,7 +807,15 @@
         "ranges": "1: More likely to check in directly | 9: More likely to give space and observe first"
       }
     },
-    "alreadyAppliedSignIn": "Already applied? Sign in to see your progress"
+    "alreadyAppliedSignIn": "Already applied? Sign in to see your progress",
+    "mbtiReport": {
+      "unordered": "{types} (no order given)",
+      "addedLater": "{mode}; added later: {types}",
+      "mode": {
+        "self_test_later": "Not tested; will add a type after taking a test",
+        "platform_assessment": "Not tested; asked for the platform's internal assessment"
+      }
+    }
   },
   "guideForm": {
     "founderNote": {
@@ -859,6 +899,56 @@
       "notArchived": "Your application PDF has not been archived yet. Your answers are saved, and our team can review them directly.",
       "regenerate": "Rebuild the PDF",
       "retryUpload": "Upload the PDF again"
+    },
+    "personality": {
+      "title": "Your Personality Profile",
+      "selectedTypes": "Your MBTI answer",
+      "addedTypes": "Added after review",
+      "reviewStatus": "Review status",
+      "status": {
+        "notStarted": "Not reviewed yet",
+        "inReview": "Under review",
+        "suggested": "{type} — Suggested",
+        "confirmed": "{type} — Confirmed",
+        "unsure": "{type} — You're still unsure",
+        "legacyAccepted": "{type} — In use (accepted before personality review)",
+        "disagreed": "You chose your own type (suggested: {suggested})",
+        "declined": "You didn't take the suggestion ({suggested})",
+        "undetermined": "Staff don't have enough to suggest a type yet"
+      },
+      "inUse": "Type in use",
+      "source": {
+        "agreed": "{type} — you confirmed the suggested type",
+        "ownChoice": "{type} — your own choice",
+        "legacy": "{type} — accepted before personality review"
+      },
+      "disagree": "I see myself as a different type",
+      "chooseAgain": "Choose a different type",
+      "chooseLabel": "Which type do you see yourself as? You decide your own type; the suggestion stays on record.",
+      "choosePlaceholder": "Choose a type",
+      "chooseYourTypes": "Your types",
+      "chooseOtherTypes": "Other types",
+      "confirmOutside": "{type} isn't one of the types you selected. I'm sure I want to use {type}.",
+      "chooseNote": "You can still confirm the suggestion later. Your choice does not affect your application.",
+      "chooseSubmit": "Use this type",
+      "chooseCancel": "Cancel",
+      "undetermined": "Still open",
+      "confirm": "Confirm",
+      "unsure": "I'm still unsure",
+      "proposal": "We'd like to discuss {type} as another possible type for you. Would you like to add it to your candidates?",
+      "acceptCandidate": "Add as a candidate",
+      "declineCandidate": "Keep my original types",
+      "disclaimer": "Personality preferences are not a measure of your ability or suitability as a Guide.",
+      "saveFailed": "Couldn't save your answer. Please try again.",
+      "nothingReported": "Not given yet",
+      "addTypes": "Add my MBTI type",
+      "editTypes": "Change the types I added",
+      "addTypesHelp": "Choose by how well each type fits you; the first is required. The types you add are used only in this review: they are not public and not used for matching.",
+      "addTypesSubmit": "Save",
+      "confirmType": "Confirm {type}",
+      "decline": "Don't take the suggestion",
+      "suggestionNote": "A suggestion is our staff's preliminary view from your application answers. It is not a formal or validated MBTI test result. You decide your own type.",
+      "useNotice": "The type you confirm or choose is shown on your public Guide profile and used for personality matching. You can change or remove it on your Guide profile later."
     }
   },
   "approvalTimeline": {

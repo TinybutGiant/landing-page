@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useIntl } from 'react-intl';
 import { useLanguage } from '@/i18n/LanguageProvider';
 import { uploadWithProgress } from '@/lib/uploadWithProgress';
@@ -8,10 +8,13 @@ import { getMarketplaceUrl } from '@/lib/yaotuAuthRuntime';
 import { 
   ApplicationStatus,
   ApprovalTimeline,
+  createPersonalityReviewApi,
+  PersonalityProfileCard,
   SupplementalMaterialsUpload 
 } from "@replit/guide-form";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
@@ -56,6 +59,11 @@ interface ApprovalTimelineEntry {
 
 export default function ViewApplicationStatusPage() {
   const { toast } = useToast();
+  // The personality review card shared with the main site (guide-form), over this site's API client.
+  const personalityReviewApi = useMemo(
+    () => createPersonalityReviewApi((method, path, body) => apiRequest(method, path, body)),
+    []
+  );
   const [location, setLocation] = useLocation();
   const [lazyEvaluationTriggered, setLazyEvaluationTriggered] = useState(false);
   const intl = useIntl();
@@ -260,6 +268,13 @@ export default function ViewApplicationStatusPage() {
         rebuildPdfHref={application ? getMarketplaceUrl(`/pdf-preview/${application.id}?archive=1`) : undefined}
         onDownloadPDF={handleDownloadPDF}
         onNavigateToBecomeGuide={handleNavigateToBecomeGuide}
+        personalityCard={
+          <PersonalityProfileCard
+            api={personalityReviewApi}
+            ui={{ Card, CardContent, CardHeader, CardTitle, Button, Select, SelectContent, SelectItem, SelectTrigger, SelectValue }}
+            onError={(title) => toast({ title, variant: "destructive" })}
+          />
+        }
         onFileUpload={handleFileUpload}
         onSubmitSupplemental={handleSubmitSupplemental}
         onToast={handleToast}

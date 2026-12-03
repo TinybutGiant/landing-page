@@ -401,9 +401,8 @@
       "ageRequirement": "至少需要18岁",
       "gender": "性别",
       "genderPlaceholder": "请选择性别",
-      "mbti": "MBTI人格类型",
-      "mbtiDescription": "帮助我们更好地了解您的性格特点",
-      "mbtiPlaceholder": "请选择您的MBTI类型",
+      "mbti": "MBTI 人格类型",
+      "mbtiDescription": "MBTI 用于辅助匹配，不影响申请审核。请选择一种填写方式。",
       "socialProfile": "小红书 / Instagram主页链接",
       "socialProfilePlaceholder": "请输入您的社交媒体主页链接",
       "serviceInfo": "服务信息",
@@ -475,7 +474,24 @@
       "pendingAdd": "待添加",
       "uploadZoneHint": "上传文件",
       "uploadConstraints": "导游证或语言证明。PDF、JPG、PNG、WEBP。每个不超过 10MB。",
-      "chooseFiles": "选择文件"
+      "chooseFiles": "选择文件",
+      "mbtiMode": {
+        "known": "我了解自己的 MBTI 类型",
+        "self_test_later": "我没有测过，我会自行测试后补填",
+        "platform_assessment": "我没有测过，也不想自行测试，希望通过平台内部评估了解自己的人格倾向"
+      },
+      "mbtiModeNote": {
+        "self_test_later": "提交申请后，你可以在申请状态页补填。补填之前，申请照常审核。",
+        "platform_assessment": "工作人员会根据你的申请答案（包括“认知模式”两道题和服务风格问题），给出初步的人格倾向建议。这不是正式或经过验证的 MBTI 测试结果，是否采用由你决定。申请照常审核。"
+      },
+      "mbtiChoice": {
+        "first": "第一选择：最符合自己的人格类型（必填）",
+        "second": "第二选择：次符合自己的人格类型（选填）",
+        "third": "第三选择：其他可能符合的人格类型（选填）"
+      },
+      "mbtiChoicePlaceholder": "选择类型",
+      "mbtiChoiceNone": "不选",
+      "mbtiChoiceNote": "顺序是你自己觉得的符合程度，不是测量结果。"
     },
     "step2": {
       "title": "自我认知评估",
@@ -584,7 +600,20 @@
       "q9Question": "Q7. 你为什么想成为 YaoTu 地陪？你希望做地陪能给你带来什么？",
       "q9Placeholder": "分享你的真实想法……",
       "q9HelperText": "这题没有标准答案。我们只是想了解你的动机，以及你希望从带领体验中获得什么。",
-      "pageTitle": "认知与服务特征"
+      "pageTitle": "认知与服务特征",
+      "cognitivePatternsDescription": "帮助我们了解你的自然思考习惯，没有对错之分。",
+      "cp001Options": {
+        "A": "继续看看这项活动有没有其他更好的安排方案。",
+        "B": "在刚找到的方案基础上继续完善。",
+        "C": "两种情况都有可能，没有明显倾向。"
+      },
+      "cp001Question": "当客人临时提出一项你自己也感兴趣的新活动，而你已经为这项活动找到了一个合理且能够满足客人需求的初步方案时，假设时间和条件都允许，你通常还会怎么做？",
+      "cp002Options": {
+        "A": "两项活动对我的意义可能不同，我会分别考虑它们对自己的价值。",
+        "B": "我会建立一套共同的评价标准，比如说价格、效率、便利性等客观条件，把两项活动放在一起比较。",
+        "C": "两种情况都有可能，没有明显倾向。"
+      },
+      "cp002Question": "假如你去一个地方旅行，原本有一项自己特别想体验的活动。后来你发现了另一项同样有吸引力的活动，但两项活动只能选择其一，你通常会怎么考虑？"
     },
     "step4": {
       "step4PageTitle": "服务类型与偏好",
@@ -686,7 +715,9 @@
         "step3Q8Score": "第 3 页 Q6 分数",
         "step3Q8Example": "第 3 页 Q6 示例",
         "step3Q9Description": "第 3 页 Q7 动机",
-        "requiredInformation": "必填信息"
+        "requiredInformation": "必填信息",
+        "step3Cp001Answer": "第 3 页 认知模式 第 1 题",
+        "step3Cp002Answer": "第 3 页 认知模式 第 2 题"
       },
       "privacyNotice": "我们如何处理你的申请：",
       "privacyPolicyLink": "隐私政策",
@@ -724,7 +755,8 @@
       "strengths": "个人优势",
       "motivation": "个人动机",
       "accountRequiredTitle": "提交前需要验证账号",
-      "accountRequiredDescription": "继续后请创建或登录账号并验证邮箱，之后可以回来继续这份申请。请不要关闭这个浏览器：草稿保存在这里，验证后会接着填写。"
+      "accountRequiredDescription": "继续后请创建或登录账号并验证邮箱，之后可以回来继续这份申请。请不要关闭这个浏览器：草稿保存在这里，验证后会接着填写。",
+      "cognitivePatterns": "认知模式"
     },
     "applicationStateUnavailableTitle": "暂时无法获取申请状态",
     "applicationStateUnavailableDesc": "我们暂时无法安全确认这份申请是否仍可编辑。请重试或查看申请状态。",
@@ -775,7 +807,15 @@
         "ranges": "1: 更倾向直接询问和确认 | 9: 更倾向先给予空间并继续观察"
       }
     },
-    "alreadyAppliedSignIn": "已申请？登录查看进度"
+    "alreadyAppliedSignIn": "已申请？登录查看进度",
+    "mbtiReport": {
+      "unordered": "{types}（未排序）",
+      "addedLater": "{mode}；之后补填：{types}",
+      "mode": {
+        "self_test_later": "没有测过，会自行测试后补填",
+        "platform_assessment": "没有测过，希望通过平台内部评估了解"
+      }
+    }
   },
   "guideForm": {
     "founderNote": {
@@ -859,6 +899,56 @@
       "notArchived": "申请 PDF 还没有归档成功。您的申请内容已经保存，审核人员可以直接查看。",
       "regenerate": "重新生成 PDF",
       "retryUpload": "重新上传 PDF"
+    },
+    "personality": {
+      "title": "你的人格类型",
+      "selectedTypes": "你填写的 MBTI",
+      "addedTypes": "复核后补充的类型",
+      "reviewStatus": "复核状态",
+      "status": {
+        "notStarted": "尚未复核",
+        "inReview": "复核中",
+        "suggested": "{type} — 建议",
+        "confirmed": "{type} — 已确认",
+        "unsure": "{type} — 你还不确定",
+        "legacyAccepted": "{type} — 使用中（人格复核推出前已采用）",
+        "disagreed": "你选择了自己认可的类型（工作人员的建议：{suggested}）",
+        "declined": "你没有采用这次建议（{suggested}）",
+        "undetermined": "工作人员目前还没有足够依据给出建议"
+      },
+      "inUse": "当前使用的类型",
+      "source": {
+        "agreed": "{type} — 你确认了工作人员建议的类型",
+        "ownChoice": "{type} — 你自己选择的类型",
+        "legacy": "{type} — 人格复核推出前已采用"
+      },
+      "disagree": "我认为自己是别的类型",
+      "chooseAgain": "换一个类型",
+      "chooseLabel": "你认为自己是哪个类型？类型由你决定，工作人员的建议会保留在记录里。",
+      "choosePlaceholder": "选择一个类型",
+      "chooseYourTypes": "你选择过的类型",
+      "chooseOtherTypes": "其他类型",
+      "confirmOutside": "{type} 不在你选择过的类型里。我确定要使用 {type}。",
+      "chooseNote": "之后你仍然可以确认工作人员的建议。你的选择不影响申请结果。",
+      "chooseSubmit": "使用这个类型",
+      "chooseCancel": "取消",
+      "undetermined": "尚未确定的部分",
+      "confirm": "确认",
+      "unsure": "我还不确定",
+      "proposal": "我们想和你讨论 {type} 是否也可能符合你。要把它加入你的候选类型吗？",
+      "acceptCandidate": "加入候选",
+      "declineCandidate": "保留原来的类型",
+      "disclaimer": "人格偏好不代表你作为地陪的能力或是否合适。",
+      "saveFailed": "没能保存你的回答，请重试。",
+      "nothingReported": "还没有填写",
+      "addTypes": "补填我的 MBTI 类型",
+      "editTypes": "修改补填的类型",
+      "addTypesHelp": "按你觉得的符合程度选择，第一选择必填。补填的类型只用于这次复核，不会公开，也不用于匹配排序。",
+      "addTypesSubmit": "保存",
+      "confirmType": "确认 {type}",
+      "decline": "不采用这个建议",
+      "suggestionNote": "建议是工作人员根据你的申请答案作出的初步判断，不是正式或经过验证的 MBTI 测试结果。类型由你决定。",
+      "useNotice": "你确认或选择的类型会显示在你的导游公开资料上，并用于人格匹配排序。之后你可以在导游资料里修改或删除它。"
     }
   },
   "approvalTimeline": {
