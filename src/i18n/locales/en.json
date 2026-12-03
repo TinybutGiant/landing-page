@@ -603,17 +603,24 @@
       "pageTitle": "Cognitive & Guiding Profile",
       "cognitivePatternsDescription": "Help us understand your natural thinking patterns. There are no right or wrong answers.",
       "cp001Options": {
-        "A": "Continue exploring other possible arrangements for the activity.",
-        "B": "Continue refining the plan I've already found.",
-        "C": "I could do either, without a clear preference."
+        "A": "Wander around and see what I can find.",
+        "B": "First settle on a direction in my head: what I came here for.",
+        "C": "Look at what's right in front of me and what catches my eye most.",
+        "D": "Look for anything familiar and compare it with shops I've been to before.",
+        "E": "None of these sounds like me; I don't have a fixed approach."
       },
-      "cp001Question": "When a guest suggests an unplanned activity that you also find interesting, and you've already found a reasonable initial plan for that activity that meets their needs, what would you usually do next, assuming time and circumstances allow?",
+      "cp001Question": "The first time you walk into a shop you've never been to, and it's full of things, what are you more likely to do first? Pick the option closest to your first reaction.",
+      "cp001SecondQuestion": "Besides the one you just picked, which would you choose second?",
       "cp002Options": {
-        "A": "The two activities may mean different things to me, so I'd consider what each means to me individually.",
-        "B": "I'd use a common set of criteria — objective factors such as price, efficiency, and convenience — to compare the two activities side by side.",
-        "C": "I could approach it either way, without a clear preference."
+        "A": "First think about what I most want to eat this time and which place best suits my mood today, then post it in the group chat to ask if anyone strongly objects; if not, we go with my pick.",
+        "B": "First filter for places with a convenient location, a good price and good reviews, pick one or two, and post them in the group chat for everyone to choose.",
+        "C": "First think about everyone's mood and the atmosphere today, and pick a few places where everyone can eat comfortably.",
+        "D": "First take the candidate restaurants apart (cuisine, cooking style, positioning) and work out which one makes the most sense.",
+        "E": "None of these sounds like me; I don't have a fixed approach.",
+        "F": "Anything is fine; I really can't decide."
       },
-      "cp002Question": "When traveling somewhere, you have an activity you've been especially looking forward to. You then discover another equally appealing activity, but you can only choose one. How would you usually think about the choice?"
+      "cp002Question": "You and a few friends have arranged to have dinner this weekend. The group size and time are set, but the restaurant isn't chosen yet. Your friends all say, “You decide.” What are you more likely to do first? Pick the option closest to your first reaction.",
+      "cp002SecondQuestion": "Besides the one you just picked, which would you choose second?"
     },
     "step4": {
       "step4PageTitle": "Service Types & Preferences",
@@ -717,7 +724,9 @@
         "step3Q9Description": "Page 3 Q7 motivation",
         "requiredInformation": "Required information",
         "step3Cp001Answer": "Page 3 Cognitive Patterns question 1",
-        "step3Cp002Answer": "Page 3 Cognitive Patterns question 2"
+        "step3Cp001Second": "Page 3 Cognitive Patterns question 1 (second choice)",
+        "step3Cp002Answer": "Page 3 Cognitive Patterns question 2",
+        "step3Cp002Second": "Page 3 Cognitive Patterns question 2 (second choice)"
       },
       "privacyNotice": "How we handle your application:",
       "privacyPolicyLink": "Privacy Policy",
