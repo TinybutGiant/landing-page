@@ -402,7 +402,7 @@
       "gender": "性别",
       "genderPlaceholder": "请选择性别",
       "mbti": "MBTI 人格类型",
-      "mbtiDescription": "MBTI 用于辅助匹配，不影响申请审核。请选择一种填写方式。",
+      "mbtiDescription": "MBTI 只用于人格匹配，不影响申请审核。请选择一种方式。",
       "socialProfile": "小红书 / Instagram主页链接",
       "socialProfilePlaceholder": "请输入您的社交媒体主页链接",
       "serviceInfo": "服务信息",
@@ -476,13 +476,13 @@
       "uploadConstraints": "导游证或语言证明。PDF、JPG、PNG、WEBP。每个不超过 10MB。",
       "chooseFiles": "选择文件",
       "mbtiMode": {
-        "known": "我了解自己的 MBTI 类型",
-        "self_test_later": "我没有测过，我会自行测试后补填",
-        "platform_assessment": "我没有测过，也不想自行测试，希望通过平台内部评估了解自己的人格倾向"
+        "known": "我了解自己的 MBTI 类型，愿意参与人格匹配",
+        "self_test_later": "我暂时不确定自己的 MBTI 类型，以后可能补充",
+        "opt_out": "我不认同 MBTI，或不希望参与基于人格类型的匹配"
       },
       "mbtiModeNote": {
-        "self_test_later": "提交申请后，你可以在申请状态页补填。补填之前，申请照常审核。",
-        "platform_assessment": "工作人员会根据你的申请答案（包括“认知模式”两道题和服务风格问题），给出初步的人格倾向建议。这不是正式或经过验证的 MBTI 测试结果，是否采用由你决定。申请照常审核。"
+        "self_test_later": "没有类型时，你会按随机顺序推荐给游客，不参与人格匹配，也不会因此被降低排序。提交后可以在申请状态页补填，申请照常审核。",
+        "opt_out": "我们尊重你的选择：不需要测试，也不会对你做人格评估或推断类型。你会按随机顺序推荐给游客，不参与人格匹配，也不会因此被降低排序。以后改变主意，可以在申请状态页或导游资料里补填。"
       },
       "mbtiChoice": {
         "first": "第一选择：最符合自己的人格类型（必填）",
@@ -491,7 +491,7 @@
       },
       "mbtiChoicePlaceholder": "选择类型",
       "mbtiChoiceNone": "不选",
-      "mbtiChoiceNote": "顺序是你自己觉得的符合程度，不是测量结果。"
+      "mbtiChoiceNote": "顺序是你自己觉得的符合程度，不是测量结果。申请批准后，第一选择会直接作为你当前使用的类型，显示在导游资料上并用于人格匹配；第二、第三选择不公开。"
     },
     "step2": {
       "title": "自我认知评估",
@@ -602,6 +602,7 @@
       "q9HelperText": "这题没有标准答案。我们只是想了解你的动机，以及你希望从带领体验中获得什么。",
       "pageTitle": "认知与服务特征",
       "cognitivePatternsDescription": "帮助我们了解你的自然思考习惯，没有对错之分。",
+      "cognitivePatternsOptional": "你选择了不参与人格匹配，这两道题可以跳过。",
       "cp001Options": {
         "A": "先到处逛逛，看看都能发现什么。",
         "B": "先在心里定个方向：我是来找什么的。",
@@ -821,8 +822,9 @@
       "unordered": "{types}（未排序）",
       "addedLater": "{mode}；之后补填：{types}",
       "mode": {
-        "self_test_later": "没有测过，会自行测试后补填",
-        "platform_assessment": "没有测过，希望通过平台内部评估了解"
+        "self_test_later": "暂时不确定，以后可能补充",
+        "opt_out": "选择不参与人格匹配",
+        "platform_assessment": "没有测过，希望通过平台内部评估了解（已停用的选项）"
       }
     }
   },
@@ -914,13 +916,19 @@
       "selectedTypes": "你填写的 MBTI",
       "addedTypes": "复核后补充的类型",
       "reviewStatus": "复核状态",
+      "matching": {
+        "title": "人格匹配",
+        "inUse": "按当前使用的类型参与人格匹配。",
+        "atApproval": "申请批准后，你的第一选择会直接作为当前使用的类型，用于人格匹配。",
+        "notYet": "暂未提供类型：按随机顺序推荐，不参与人格匹配。补填类型后即可参与。",
+        "noneInUse": "当前没有使用的类型：按随机顺序推荐，不参与人格匹配。可以在导游资料里设置类型。",
+        "optedOut": "你选择不参与人格匹配：按随机顺序推荐。"
+      },
       "status": {
-        "notStarted": "尚未复核",
         "inReview": "复核中",
         "suggested": "{type} — 建议",
         "confirmed": "{type} — 已确认",
         "unsure": "{type} — 你还不确定",
-        "legacyAccepted": "{type} — 使用中（人格复核推出前已采用）",
         "disagreed": "你选择了自己认可的类型（工作人员的建议：{suggested}）",
         "declined": "你没有采用这次建议（{suggested}）",
         "undetermined": "工作人员目前还没有足够依据给出建议"
@@ -929,7 +937,8 @@
       "source": {
         "agreed": "{type} — 你确认了工作人员建议的类型",
         "ownChoice": "{type} — 你自己选择的类型",
-        "legacy": "{type} — 人格复核推出前已采用"
+        "legacy": "{type} — 人格复核推出前已采用",
+        "selfReported": "{type} — 你自报的第一选择"
       },
       "disagree": "我认为自己是别的类型",
       "chooseAgain": "换一个类型",
@@ -951,8 +960,9 @@
       "saveFailed": "没能保存你的回答，请重试。",
       "nothingReported": "还没有填写",
       "addTypes": "补填我的 MBTI 类型",
+      "changeMind": "改变主意了？补填 MBTI 类型",
       "editTypes": "修改补填的类型",
-      "addTypesHelp": "按你觉得的符合程度选择，第一选择必填。补填的类型只用于这次复核，不会公开，也不用于匹配排序。",
+      "addTypesHelp": "按你觉得的符合程度选择，第一选择必填。申请批准后，第一选择会作为当前使用的类型，显示在导游资料上并用于人格匹配；已经有当前使用的类型时不会替换它。",
       "addTypesSubmit": "保存",
       "confirmType": "确认 {type}",
       "decline": "不采用这个建议",

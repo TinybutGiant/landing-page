@@ -402,7 +402,7 @@
       "gender": "Gender",
       "genderPlaceholder": "Please select gender",
       "mbti": "MBTI Personality Type",
-      "mbtiDescription": "MBTI helps us match you with travelers; it never decides your application. Choose one way to answer.",
+      "mbtiDescription": "MBTI is used only for personality matching; it never decides your application. Choose one way to answer.",
       "socialProfile": "Xiaohongshu / Instagram Profile Link",
       "socialProfilePlaceholder": "Please enter your social media profile link",
       "serviceInfo": "Service Information",
@@ -476,13 +476,13 @@
       "uploadConstraints": "Tour guide or language certificates. PDF, JPG, PNG, or WEBP. 10 MB each.",
       "chooseFiles": "Choose Files",
       "mbtiMode": {
-        "known": "I know my MBTI type",
-        "self_test_later": "I haven't taken a test; I'll take one and add my type later",
-        "platform_assessment": "I haven't taken a test and would rather not; I'd like the platform's internal assessment to suggest my personality tendency"
+        "known": "I know my MBTI type and want to take part in personality matching",
+        "self_test_later": "I'm not sure of my MBTI type yet and may add it later",
+        "opt_out": "I don't accept MBTI, or I don't want to be matched by personality type"
       },
       "mbtiModeNote": {
-        "self_test_later": "After you submit, you can add your type on the application status page. Your application is reviewed as usual in the meantime.",
-        "platform_assessment": "Our staff will suggest a preliminary personality tendency from your application answers (including the two Cognitive Patterns and the service-style questions). It is not a formal or validated MBTI test result, and you decide whether to use it. Your application is reviewed as usual."
+        "self_test_later": "Without a type, you are shown to travelers in random order, without personality matching, and you are not ranked lower for it. After you submit, you can add your type on the application status page; your application is reviewed as usual.",
+        "opt_out": "We respect your choice: no test is needed, and we will not assess your personality or infer a type for you. You are shown to travelers in random order, without personality matching, and you are not ranked lower for it. If you change your mind, you can add a type on your application status page or Guide profile."
       },
       "mbtiChoice": {
         "first": "First choice: the type that fits you best (required)",
@@ -491,7 +491,7 @@
       },
       "mbtiChoicePlaceholder": "Choose a type",
       "mbtiChoiceNone": "None",
-      "mbtiChoiceNote": "The order is your own sense of fit, not a measured result."
+      "mbtiChoiceNote": "The order is your own sense of fit, not a measured result. Once your application is approved, your first choice becomes the type in use: it is shown on your Guide profile and used for personality matching. Your second and third choices are not public."
     },
     "step2": {
       "title": "Self-Assessment",
@@ -602,6 +602,7 @@
       "q9HelperText": "There’s no right answer. We’d simply like to understand your motivation and what you hope to get from guiding.",
       "pageTitle": "Cognitive & Guiding Profile",
       "cognitivePatternsDescription": "Help us understand your natural thinking patterns. There are no right or wrong answers.",
+      "cognitivePatternsOptional": "You chose not to take part in personality matching, so you may skip these two questions.",
       "cp001Options": {
         "A": "Wander around and see what I can find.",
         "B": "First settle on a direction in my head: what I came here for.",
@@ -821,8 +822,9 @@
       "unordered": "{types} (no order given)",
       "addedLater": "{mode}; added later: {types}",
       "mode": {
-        "self_test_later": "Not tested; will add a type after taking a test",
-        "platform_assessment": "Not tested; asked for the platform's internal assessment"
+        "self_test_later": "Not sure yet; may add a type later",
+        "opt_out": "Opted out of personality matching",
+        "platform_assessment": "Not tested; asked for the platform's internal assessment (option no longer offered)"
       }
     }
   },
@@ -914,13 +916,19 @@
       "selectedTypes": "Your MBTI answer",
       "addedTypes": "Added after review",
       "reviewStatus": "Review status",
+      "matching": {
+        "title": "Personality matching",
+        "inUse": "You take part in personality matching with the type in use.",
+        "atApproval": "Once your application is approved, your first choice becomes the type in use for personality matching.",
+        "notYet": "No type yet: you are shown in random order, without personality matching. Add a type to take part.",
+        "noneInUse": "No type in use: you are shown in random order, without personality matching. You can set a type on your Guide profile.",
+        "optedOut": "You chose not to take part in personality matching: you are shown in random order."
+      },
       "status": {
-        "notStarted": "Not reviewed yet",
         "inReview": "Under review",
         "suggested": "{type} — Suggested",
         "confirmed": "{type} — Confirmed",
         "unsure": "{type} — You're still unsure",
-        "legacyAccepted": "{type} — In use (accepted before personality review)",
         "disagreed": "You chose your own type (suggested: {suggested})",
         "declined": "You didn't take the suggestion ({suggested})",
         "undetermined": "Staff don't have enough to suggest a type yet"
@@ -929,7 +937,8 @@
       "source": {
         "agreed": "{type} — you confirmed the suggested type",
         "ownChoice": "{type} — your own choice",
-        "legacy": "{type} — accepted before personality review"
+        "legacy": "{type} — accepted before personality review",
+        "selfReported": "{type} — your own first choice"
       },
       "disagree": "I see myself as a different type",
       "chooseAgain": "Choose a different type",
@@ -951,8 +960,9 @@
       "saveFailed": "Couldn't save your answer. Please try again.",
       "nothingReported": "Not given yet",
       "addTypes": "Add my MBTI type",
+      "changeMind": "Changed your mind? Add an MBTI type",
       "editTypes": "Change the types I added",
-      "addTypesHelp": "Choose by how well each type fits you; the first is required. The types you add are used only in this review: they are not public and not used for matching.",
+      "addTypesHelp": "Choose by how well each type fits you; the first is required. Once your application is approved, your first choice becomes the type in use: it is shown on your Guide profile and used for personality matching. A type already in use is not replaced.",
       "addTypesSubmit": "Save",
       "confirmType": "Confirm {type}",
       "decline": "Don't take the suggestion",
