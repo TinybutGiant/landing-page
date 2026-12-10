@@ -79,8 +79,8 @@ const LandingPage = () => {
 
   const features = [
     {
-      title: t("landing.features.safeSecure", "Safe & Secure"),
-      description: t("landing.features.safeSecureDesc", "Every local is verified, with safety features built into every booking."),
+      title: t("landing.features.safeSecure", "Reviewed Applications"),
+      description: t("landing.features.safeSecureDesc", "Staff read every Guide application. Guides are independent local companions, not licensed tour guides."),
     },
     {
       title: t("landing.features.flexibleBooking", "Flexible Booking"),
@@ -91,8 +91,8 @@ const LandingPage = () => {
       description: t("landing.features.authenticExperiencesDesc", "Experience the city beyond the guidebooks."),
     },
     {
-      title: t("landing.features.expertGuides", "Expert Guides"),
-      description: t("landing.features.expertGuidesDesc", "Verified locals with deep knowledge of the city."),
+      title: t("landing.features.expertGuides", "Local Guides"),
+      description: t("landing.features.expertGuidesDesc", "Locals who know the city's streets, culture and everyday details."),
     },
   ];
 
@@ -207,11 +207,11 @@ const LandingPage = () => {
   const faqs = [
     {
       question: t("landing.faq.q1", "What is Ahhh Yaotu?"),
-      answer: t("landing.faq.a1", "Ahhh Yaotu is building a Japan-focused marketplace that connects travelers with verified local guides for personal, flexible experiences."),
+      answer: t("landing.faq.a1", "Ahhh Yaotu is building a Japan-focused marketplace that connects travelers with local guides for personal, flexible experiences."),
     },
     {
-      question: t("landing.faq.q2", "How are local guides verified?"),
-      answer: t("landing.faq.a2", "Every guide goes through a review and verification process designed to make safety and trust part of every experience."),
+      question: t("landing.faq.q2", "How are local Guides reviewed?"),
+      answer: t("landing.faq.a2", "Staff read every Guide application before the Guide is listed. We don't run background checks or verify identity documents or qualifications yet; Guides are independent local companions, not licensed tour guides."),
     },
     {
       question: t("landing.faq.q3", "How do I get early access?"),
