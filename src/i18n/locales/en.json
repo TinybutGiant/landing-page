@@ -1,4 +1,7 @@
 {
+  "serviceScope": {
+    "reservationTravelAssistance": "Help with restaurant reservations, sights and ticket information, hotel and flight information and comparisons, translating booking pages and walking you through them, and everyday language help. You book, sign and pay for any lodging or transport yourself; your guide does not book it for you, sign for you or collect money for it."
+  },
   "nav": {
     "home": "Home",
     "becomeGuide": "Become a Guide",
